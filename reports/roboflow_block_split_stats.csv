@@ -1,0 +1,10 @@
+split,video,images,phone_boxes
+train,4001,383,1051
+train,4002,565,1210
+train,4003,777,255
+val,4001,20,57
+val,4002,34,43
+val,4003,44,14
+test,4001,21,68
+test,4002,50,46
+test,4003,66,20

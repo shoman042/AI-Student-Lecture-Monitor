@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+archive/
+runs/
+data/webcam/
+data/yolo_blocks/
+data/yolo_blocks.zip
+data/roboflow/
+data/baseline_coco/
+data/external/
+reports/focused_*.jpg
+*.mp4
+*.zip
+yolov8n.pt
+experiments/*/weights/last.pt

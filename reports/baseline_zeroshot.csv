@@ -1,0 +1,2 @@
+model,split,cls,precision,recall,mAP50,mAP50_95
+yolov8n zero-shot (COCO),test,cell phone (67),0.0,0.0,0.0,0.0
