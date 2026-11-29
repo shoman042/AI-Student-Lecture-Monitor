@@ -1,0 +1,11 @@
+experiment,class,P,R,mAP50,mAP50_95,instances
+full_ft,hand_raising,0.892,0.839,0.920,0.758,1108
+full_ft,learning_over_the_table,0.865,0.845,0.891,0.762,375
+full_ft,reading,0.936,0.939,0.973,0.810,890
+full_ft,using_phone,0.906,0.860,0.918,0.730,114
+full_ft,writing,0.962,0.994,0.985,0.776,155
+frozen,hand_raising,0.772,0.745,0.852,0.659,1108
+frozen,learning_over_the_table,0.757,0.749,0.819,0.658,375
+frozen,reading,0.855,0.884,0.932,0.743,890
+frozen,using_phone,0.886,0.833,0.858,0.652,114
+frozen,writing,0.974,0.994,0.972,0.733,155

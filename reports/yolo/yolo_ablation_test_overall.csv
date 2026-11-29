@@ -1,0 +1,4 @@
+experiment,precision,recall,mAP50,mAP50-95
+full_ft,0.936,0.899,0.947,0.78
+frozen,0.847,0.829,0.901,0.697
+no_aug,0.933,0.939,0.958,0.804

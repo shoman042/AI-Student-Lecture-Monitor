@@ -1,0 +1,4 @@
+experiment,change_vs_full_ft,split,P,R,mAP50,mAP50_95,notes
+full_ft,-,val,0.912,0.895,0.937,0.767,best.pt final validation
+frozen,freeze=10 (backbone frozen),val,0.849,0.841,0.887,0.689,best.pt final validation
+no_aug,mosaic=0 fliplr=0 hsv_h=0 hsv_s=0 hsv_v=0,val,0.922,0.931,0.945,0.791,epoch-50 log line (final best.pt validation was cut off in the pasted log)

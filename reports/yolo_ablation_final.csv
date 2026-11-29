@@ -1,0 +1,13 @@
+experiment,change_vs_full_ft,split,scope,precision,recall,mAP50,mAP50_95
+full_ft,-,val,all,0.912,0.895,0.937,0.767
+frozen,freeze=10,val,all,0.849,0.841,0.887,0.689
+no_aug,mosaic=0 fliplr=0 hsv=0,val,all,0.922,0.931,0.945,0.791
+full_ft,-,val,using_phone,0.906,0.860,0.918,0.730
+frozen,freeze=10,val,using_phone,0.886,0.833,0.858,0.652
+no_aug,mosaic=0 fliplr=0 hsv=0,val,using_phone,,,,
+full_ft,-,test,all,0.936,0.899,0.947,0.780
+frozen,freeze=10,test,all,0.847,0.829,0.901,0.697
+no_aug,mosaic=0 fliplr=0 hsv=0,test,all,0.933,0.939,0.958,0.804
+full_ft,-,test,using_phone,0.938,0.888,0.942,0.770
+frozen,freeze=10,test,using_phone,0.838,0.821,0.899,0.704
+no_aug,mosaic=0 fliplr=0 hsv=0,test,using_phone,0.918,0.925,0.950,0.780

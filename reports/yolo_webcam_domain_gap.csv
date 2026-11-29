@@ -1,0 +1,9 @@
+model,conf,phone_images,other_images,recall,false_positive_rate,precision,F1
+full_ft (using_phone),0.25,459,1539,0.0,0.004,0.0,0.0
+full_ft (using_phone),0.4,459,1539,0.0,0.001,0.0,0.0
+frozen (using_phone),0.25,459,1539,0.0,0.003,0.0,0.0
+frozen (using_phone),0.4,459,1539,0.0,0.0,,0.0
+no_aug (using_phone),0.25,459,1539,0.0,0.0,,0.0
+no_aug (using_phone),0.4,459,1539,0.0,0.0,,0.0
+COCO yolov8n (cell phone),0.25,459,1539,0.802,0.004,0.984,0.884
+COCO yolov8n (cell phone),0.4,459,1539,0.647,0.001,0.993,0.784
