@@ -1,0 +1,6 @@
+variant,p07_F1,p07_away_rec,p06_F1,p06_away_rec,p09_focused,p09_as_away
+current,0.957,0.93,0.905,0.84,0.259,88
+current + residual (r),0.951,0.91,0.897,0.82,0.273,94
+residual only (r),0.936,0.88,0.865,0.76,0.835,19
+current + residual (ax),0.957,0.93,0.897,0.82,0.302,84
+residual only (ax),0.95,0.91,0.864,0.8,0.892,8
