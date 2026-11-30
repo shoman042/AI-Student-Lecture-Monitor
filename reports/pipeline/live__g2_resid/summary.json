@@ -1,0 +1,32 @@
+{
+  "source": "0",
+  "hold": 3.0,
+  "grace": 0.5,
+  "smooth": 0.8,
+  "min_conf": 0.55,
+  "adapt": 0.0,
+  "phone_source": "coco",
+  "yolo_every": 3,
+  "frames": 2514,
+  "duration_s": 110.3,
+  "t_valid_s": 98.2,
+  "t_violation_s": 16.9,
+  "score": 82.7,
+  "alerts": {
+    "looking_away": 2,
+    "head_down": 1,
+    "phone": 1
+  },
+  "suppressed_short": {
+    "looking_away": 15,
+    "head_down": 1,
+    "phone": 0
+  },
+  "latency_ms": {
+    "mediapipe": 8.82,
+    "random_forest": 15.02,
+    "yolo_per_run": 34.63,
+    "full_frame": 42.26
+  },
+  "processing_fps": 23.7
+}

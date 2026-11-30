@@ -1,0 +1,5 @@
+run,hold,gt,detected,in_time,false_alarms,fa_per_10min,mean_delay_s
+g_old,3.0,4,4,3,0,0.0,6.2
+g2_old,3.0,4,4,3,0,0.0,6.7
+g_resid,3.0,4,4,4,1,6.1,5.3
+g2_resid,3.0,4,4,4,0,0.0,4.7

@@ -1,0 +1,4 @@
+behavior,gt_events,detected,recall,alerts,false_alarms,precision,mean_delay_s,fa_per_10min
+looking_away,0,0,,0,0,,,0.0
+head_down,0,0,,0,0,,,0.0
+phone,0,0,,0,0,,,0.0
