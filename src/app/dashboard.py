@@ -19,15 +19,21 @@ from engine import Monitor, LABELS   # noqa: E402
 MODELS = {"Residual gaze features (recommended)": "experiments/gaze_clf3_resid.joblib",
           "Calibrated features (older)": "experiments/gaze_clf3_calib.joblib"}
 
+# Phone detector choices: (weights, class id in that model, label)
+PHONE_MODELS = {
+    "COCO pretrained (not fine-tuned by us)": ("yolov8n.pt", 67, "cell phone"),
+    "Our fine-tuned webcam model (phone_auto)": ("experiments/phone_auto/weights/best.pt", 0, "phone"),
+}
+
 st.set_page_config(page_title="AI Student Lecture Monitor", layout="wide")
 S = st.session_state
 
 
 @st.cache_resource(show_spinner="Loading models...")
-def load_models(gaze_path, coco_weights, yolo_every, conf):
-    from pipeline import GazeModule, PhoneDetector, COCO_PHONE_ID
+def load_models(gaze_path, phone_weights, phone_cls, phone_label, yolo_every, conf):
+    from pipeline import GazeModule, PhoneDetector
     gaze = GazeModule(gaze_path, static=True)
-    det = PhoneDetector(coco_weights, yolo_every, COCO_PHONE_ID, "cell phone", conf, 0.003, 2.5)
+    det = PhoneDetector(phone_weights, yolo_every, phone_cls, phone_label, conf, 0.003, 2.5)
     return gaze, det
 
 
@@ -53,6 +59,8 @@ with st.sidebar:
     st.header("Settings")
     cam = st.number_input("Camera index", 0, 5, 0)
     model_name = st.selectbox("Module B model", list(MODELS))
+    phone_name = st.selectbox("Phone detector (Module A)", list(PHONE_MODELS),
+                              help="Changing this takes effect the next time you start a session.")
     hold = st.slider("Raise an alert after (seconds)", 1.0, 6.0, 3.0, 0.5)
     smooth = st.slider("Smoothing window (seconds)", 0.0, 2.0, 0.8, 0.1)
     min_conf = st.slider("Confidence needed for a distraction", 0.30, 0.90, 0.55, 0.05)
@@ -75,7 +83,11 @@ with right:
 
 # ---------------------------------------------------------------- Start / End Session
 if run and not S.get("active"):
-    gaze, det = load_models(MODELS[model_name], "yolov8n.pt", int(yolo_every), float(phone_conf))
+    pw, pc, pl = PHONE_MODELS[phone_name]
+    if not Path(pw).exists() and pw != "yolov8n.pt":
+        st.error(f"Weights not found: {pw}")
+        st.stop()
+    gaze, det = load_models(MODELS[model_name], pw, pc, pl, int(yolo_every), float(phone_conf))
     cap = cv2.VideoCapture(int(cam))
     if not cap.isOpened():
         st.error(f"Cannot open camera {int(cam)}. Close other programs that use it, or try another index.")

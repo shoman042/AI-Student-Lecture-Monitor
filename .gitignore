@@ -15,3 +15,6 @@ reports/focused_*.jpg
 *.zip
 yolov8n.pt
 experiments/*/weights/last.pt
+data/phone_auto/
+reports/autolabel_check.jpg
+yolov8s-worldv2.pt

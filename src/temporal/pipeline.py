@@ -301,6 +301,9 @@ def main():
                     help="Minimum probability to accept a non-focused state; otherwise treated as focused (reduces false alarms)")
     ap.add_argument("--yolo-weights", default="experiments/full_ft/weights/best.pt")
     ap.add_argument("--coco-weights", default="yolov8n.pt")
+    ap.add_argument("--phone-model", default=None,
+                    help="our single-class phone detector (class 0) used INSTEAD of COCO cell phone, "
+                         "e.g. experiments/phone_auto/weights/best.pt. Default: COCO")
     ap.add_argument("--tracking", action="store_true",
                     help="Track face across frames (faster, but differs from feature extraction used in training)")
     ap.add_argument("--min-area", type=float, default=0.003,
@@ -328,7 +331,7 @@ def main():
         sys.exit(f"Cannot open source: {a.source}")
     fps_src = cap.get(cv2.CAP_PROP_FPS) or 30.0
     name = "live" if live else Path(a.source).stem
-    tag = a.tag or f"h{a.hold:g}_{a.phone_source}_y{a.yolo_every}"
+    tag = a.tag or f"h{a.hold:g}_{a.phone_source}{'_pm' if a.phone_model else ''}_y{a.yolo_every}"
     out = Path("reports/pipeline") / f"{name}__{tag}"
     if not a.no_save:
         out.mkdir(parents=True, exist_ok=True)
@@ -338,8 +341,12 @@ def main():
     if a.phone_source in ("yolo", "coco+yolo"):
         dets.append(PhoneDetector(a.yolo_weights, a.yolo_every, PHONE_ID, "using_phone", a.conf))
     if a.phone_source in ("coco", "coco+yolo"):
-        dets.append(PhoneDetector(a.coco_weights, a.yolo_every, COCO_PHONE_ID, "cell phone", a.conf,
-                                  a.min_area, a.max_aspect))
+        if a.phone_model:      # our webcam-trained single-class model (class 0)
+            dets.append(PhoneDetector(a.phone_model, a.yolo_every, 0, "phone", a.conf,
+                                      a.min_area, a.max_aspect))
+        else:
+            dets.append(PhoneDetector(a.coco_weights, a.yolo_every, COCO_PHONE_ID, "cell phone", a.conf,
+                                      a.min_area, a.max_aspect))
 
     alerts = {b: Alert(b, a.hold, a.grace) for b in BEHAVIORS}
     score = ScoreTracker()
