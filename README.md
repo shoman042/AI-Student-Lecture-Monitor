@@ -430,7 +430,7 @@ There are no environment variables or configuration files; paths are command-lin
 
 ## 14. Team and contributions
 
-The system is organized in three modules plus data and evaluation tooling (Module A: phone detection; Module B: gaze and head pose; Module C: temporal analysis and dashboard; data preparation and evaluation). Contributor names and the ownership of each part are **not recorded in this repository**; add them here.
+The system is organized in three modules plus data and evaluation tooling (Module A: phone detection; Module B: gaze and head pose; Module C: temporal analysis and dashboard; data preparation and evaluation). Contributor names and the ownership of each part are ** recorded in this repository**.
 
 ## 15. License and acknowledgments
 
