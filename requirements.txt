@@ -1,0 +1,22 @@
+# AI Student Lecture Monitor: Python 3.12 
+# For GPU training/inference install torch and torchvision first from https://pytorch.org (the default PyPI Windows wheel is CPU only)
+# Notes:
+#   * The code uses the legacy MediaPipe API (mediapipe.solutions.face_mesh).
+#     If a future MediaPipe release removes it, install the version recorded in
+#     requirements-lock.txt (if present).
+#   * mediapipe depends on opencv-contrib-python and ultralytics on opencv-python;
+#     pip may install both. This is expected.
+numpy
+pandas
+scikit-learn
+joblib
+opencv-python
+mediapipe
+ultralytics==8.4.215
+torch
+torchvision
+streamlit
+imagehash
+Pillow
+matplotlib
+roboflow
