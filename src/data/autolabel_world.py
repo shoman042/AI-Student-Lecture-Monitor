@@ -7,9 +7,9 @@ from ultralytics import YOLOWorld
 
 SEED = 42
 CONF = 0.1
-MIN_AREA = 0.003       # أصغر صندوق (نسبة من الصورة)
-MAX_ASPECT = 2.5       # أقصى نسبة طول لعرض (يشيل القلم)
-NEG_PER_FOLDER = 20    # صور سلبية لكل شخص لكل فولدر
+MIN_AREA = 0.003       
+MAX_ASPECT = 2.5       
+NEG_PER_FOLDER = 20    
 SPLITS = {"train": {"p01", "p02", "p04", "p07"}, "val": {"p05"}}
 
 WEBCAM = Path("data/webcam")
@@ -31,7 +31,7 @@ def split_of(name):
 model = YOLOWorld("yolov8s-worldv2.pt")
 model.set_classes(["mobile phone"])
 
-# 1) تعليم صور الموبايل (الـ 459 + الـ 91 اللي COCO فاتها)
+
 imgs = sorted(WEBCAM.glob("phone/*.jpg")) + sorted(WEBCAM.glob("phone_skipped/*.jpg"))
 stats = Counter()
 for img in imgs:
@@ -56,7 +56,7 @@ for img in imgs:
         shutil.copy(img, OUT / s / "images" / img.name)
         (OUT / s / "labels" / (img.stem + ".txt")).write_text("\n".join(lines) + "\n")
 
-# 2) صور سلبية بملفات txt فاضية
+
 neg = Counter()
 for folder in ["focused", "looking_away", "head_down"]:
     by_person = {}
@@ -75,7 +75,7 @@ for folder in ["focused", "looking_away", "head_down"]:
     f"path: {OUT.resolve().as_posix()}\ntrain: train/images\nval: val/images\nnames:\n  0: using_phone\n"
 )
 
-print("\nشخص | total | labeled | missed")
+print("\nperson | total | labeled | missed")
 for p in sorted({k[0] for k in stats}):
     print(p, stats[(p, "total")], stats[(p, "labeled")], stats[(p, "missed")])
 print("negatives:", dict(neg))
